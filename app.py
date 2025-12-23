@@ -33,7 +33,7 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 # --- APIRouter for /v1 prefix ---
-router = APIRouter(prefix=vAPI)
+router = APIRouter(prefix=vAPI, tags=["Face Server"])
 
 # ----- AUDIO CRUD ENDPOINTS -----
 # *** Create/Post Audio ***
@@ -48,7 +48,16 @@ def post_audio(data:dict):
     else:
         return {"Status":False, "Description":"Failed to create audio file. key missing or invalid?"}
 
+@router.get('/play/{audio_file}')
+def play(audio_file: str):
+    ##ToDo:Validate file existence
+    return t2s.playAudio(audio_file)
+
+
 # ----- REGISTER ROUTER -----
 # Add the router's routes to the main application
 app.include_router(router)
+
+#uvicorn app:app --host 0.0.0.0 --port 9021
+
 

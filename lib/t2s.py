@@ -13,11 +13,18 @@ subprocess_pointer = None
 
 # ----- CREATE AUDIO FILE -----
 # (Google TTS)
-def createAudio(data):
-    google_key_file = 'lib/data/key.json'
+def createAudio(data) -> bool: #regresa un boleano 
+    """
+    Docstring for createAudio
+    
+    :param data: Description
+    :return: Description
+    :rtype: bool
+    """
+    google_key_file = 'lib/data/key.json' #variable manda a llamar una variable
 
     # *** Verification of the key ***
-    if os.path.exists(google_key_file):
+    if os.path.exists(google_key_file): #revisa si el archivo existe
         os.environ['GOOGLE_APPLICATION_CREDENTIALS']=google_key_file
     else:
         print("\n--- Error: text to speech Google key file DOES NOT exist ---\n")
